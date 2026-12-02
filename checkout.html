@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Camiyada Crochets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html"><img src="images/logo.png" alt="Camiyada Crochets" style="height:48px; width:auto;"></a>
+  <a class="cart-link" href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+</header>
+
+<div class="checker"></div>
+
+<h1 style="font-size:28px; font-weight:900; margin:18px 0 4px;">CHECKOUT</h1>
+<p style="color:#555; font-size:14px; margin-bottom:14px;">Fill in your details. You + Camiyada both get notified.</p>
+
+<div id="summary" style="border:2px solid #000; border-radius:16px; padding:14px; margin-bottom:16px;"></div>
+
+<form id="checkoutForm" action="https://formsubmit.co/ajax/Egbescarlettsch@gmail.com" method="POST">
+  <label>Full Name *</label>
+  <input id="name" name="name" required placeholder="e.g. Naledi M">
+
+  <label>Your Email *</label>
+  <input id="email" name="email" required type="email" placeholder="e.g. you@gmail.com">
+  <p style="font-size:12px; color:#777; margin:-4px 0 8px;">We send your order confirmation here.</p>
+
+  <label>WhatsApp Number *</label>
+  <input id="phone" name="phone" required placeholder="e.g. 082 123 4567" type="tel">
+
+  <label>Delivery Address *</label>
+  <textarea id="address" name="address" required rows="3" placeholder="Street, suburb, city, postal code"></textarea>
+
+  <label>Province *</label>
+  <select id="province" name="province" required>
+    <option value="">Select province...</option>
+    <option>Gauteng</option>
+    <option>Western Cape</option>
+    <option>KwaZulu-Natal</option>
+    <option>Eastern Cape</option>
+    <option>Free State</option>
+    <option>Limpopo</option>
+    <option>Mpumalanga</option>
+    <option>North West</option>
+    <option>Northern Cape</option>
+  </select>
+
+  <label>Payment Method *</label>
+  <select id="payment" name="payment" required>
+    <option value="">Select...</option>
+    <option>Bank Transfer / EFT</option>
+    <option>Cash Send / eWallet</option>
+    <option>Cash on Collection (if nearby)</option>
+  </select>
+
+  <label>Order Notes (colours, charm, etc.)</label>
+  <textarea id="notes" name="notes" rows="3" placeholder="e.g. Custom Slouchy - Pink + White, add charm"></textarea>
+
+  <!-- FormSubmit settings -->
+  <input type="hidden" name="_subject" value="🧶 NEW ORDER - Camiyada Crochets">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_cc" value="shiniederw@gmail.com">
+  <input type="hidden" name="_autoresponse" value="Hi! Thank you for ordering from Camiyada Crochets 🧶 We got your order and will confirm on WhatsApp shortly. Labour: 3-4 days, Delivery: 5-7 days, Free delivery nationwide.">
+  <input type="hidden" name="order_details" id="orderDetails">
+  <input type="hidden" name="total" id="orderTotal">
+
+  <div class="total-box" id="totalBox"></div>
+
+  <button class="btn btn-black" type="submit" id="submitBtn" style="margin-top:16px;">PLACE ORDER →</button>
+  <a class="btn btn-outline" href="cart.html">← Back to Cart</a>
+  <p id="formMsg" style="text-align:center; font-size:13px; color:#16A34A; font-weight:700; display:none; margin-top:10px;">✅ Order sent! Check your email + WhatsApp.</p>
+</form>
+
+<div class="info-box">
+  <h3>What happens next?</h3>
+  <p>1. Scarlett gets an email with the full order<br>
+    2. Camiyada gets a copy at shiniederw@gmail.com<br>
+    3. You get a confirmation email<br>
+    4. WhatsApp opens so you can confirm instantly<br>
+  <b>Labour: 3-4 days • Delivery: 5-7 days • Free delivery</b></p>
+</div>
+
+<footer>
+  <b>CAMIYADA CROCHETS</b><br>
+  <a href="index.html">Home</a> • <a href="shop.html">Shop</a>
+</footer>
+
+<script>
+function getCart(){ try{ return JSON.parse(localStorage.getItem('camiyada_cart')) || [] }catch(e){ return [] } }
+function updateCount(){ document.getElementById('cartCount').textContent = getCart().reduce((s,i)=>s+i.qty,0) }
+
+const cart = getCart();
+
+if(cart.length === 0){
+  document.getElementById('summary').innerHTML = '<p>Your cart is empty. <a href="shop.html">Go shopping →</a></p>';
+  document.getElementById('checkoutForm').style.display = 'none';
+} else {
+  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('summary').innerHTML = cart.map(i => `
+    <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+      <img src="${i.img}" style="width:56px; height:56px; object-fit:cover; border-radius:10px;">
+      <div style="flex:1;"><b style="font-size:14px;">${i.name}</b><br><span style="font-size:12px; color:#555;">${i.color} • Qty: ${i.qty}</span></div>
+      <b>R${i.price * i.qty}</b>
+    </div>
+  `).join('') + `<div style="border-top:2px dashed #000; padding-top:10px; font-size:14px;">Delivery: <b style="float:right;">FREE</b></div>`;
+
+  document.getElementById('totalBox').innerHTML = `Subtotal: <b>R${subtotal}</b><br>Delivery: <b>FREE</b><br><br><span style="font-size:20px;">Total: <b>R${subtotal}</b></span>`;
+
+  const orderText = cart.map(i => `${i.name} (${i.color}) x${i.qty} - R${i.price*i.qty}`).join(', ');
+  document.getElementById('orderDetails').value = orderText;
+  document.getElementById('orderTotal').value = 'R' + subtotal + ' - Delivery FREE';
+}
+
+document.getElementById('checkoutForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'SENDING...';
+  btn.disabled = true;
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const province = document.getElementById('province').value;
+  const payment = document.getElementById('payment').value;
+  const notes = document.getElementById('notes').value.trim();
+  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+
+  // 1. Send email
+  try {
+    const formData = new FormData(this);
+    await fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+  } catch(err){ console.log('Email failed, still doing WhatsApp'); }
+
+  // 2. WhatsApp backup to Camiyada
+  let msg = `Hi Camiyada! 🧶 New Order from website%0A%0A`;
+  msg += `*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Province:* ${encodeURIComponent(province)}%0A*Address:* ${encodeURIComponent(address)}%0A*Payment:* ${encodeURIComponent(payment)}%0A%0A*ORDER:*%0A`;
+  cart.forEach(i => { msg += `- ${encodeURIComponent(i.name)} (${encodeURIComponent(i.color)}) x${i.qty} - R${i.price*i.qty}%0A`; });
+  msg += `%0A*Delivery:* FREE%0A*Total:* R${subtotal}%0A`;
+  if(notes) msg += `%0A*Notes:* ${encodeURIComponent(notes)}%0A`;
+  msg += `%0AEmail also sent - please confirm.`;
+
+  const camiyadaNumber = "27821234567"; // CHANGE to her real WhatsApp number
+  window.open(`https://wa.me/${camiyadaNumber}?text=${msg}`, '_blank');
+
+  document.getElementById('formMsg').style.display = 'block';
+  localStorage.removeItem('camiyada_cart');
+  updateCount();
+  btn.textContent = 'ORDER SENT ✅';
+});
+
+updateCount();
+</script>
+
+</body>
+</html>

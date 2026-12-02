@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product - Camiyada Crochets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html"><img src="images/logo.png" alt="Camiyada Crochets" style="height:48px; width:auto;"></a>
+  <a class="cart-link" href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
+</header>
+
+<div class="checker"></div>
+
+<a href="shop.html" style="display:inline-block; margin:14px 0 0; color:#111; font-weight:700; text-decoration:none; font-size:14px;">← Back to Shop</a>
+
+<div id="productDetail" style="padding-bottom:10px;"></div>
+
+<div class="info-box">
+  <h3>Made to order</h3>
+  <p>Labour: 3-4 working days<br>Delivery: 5-7 working days<br>Free delivery nationwide<br><br>
+  <b>Charm add-on: +R20</b><br>Just tell us in checkout notes.</p>
+</div>
+
+<footer>
+  <b>CAMIYADA CROCHETS</b><br>
+  <a href="index.html">Home</a> • <a href="shop.html">Shop</a> • <a href="https://instagram.com/camiyadacrochets">@camiyadacrochets</a>
+</footer>
+
+<script>
+const products = [
+  { id: 1, name: "Fyn Slouchy Beanie", price: 200, tag: "BESTSELLER", img: "images/product-1.jpg", desc: "Our bestseller. Soft, slouchy fit. Perfect for everyday streetwear + Y2K fits. Pick 1 colour." },
+  { id: 2, name: "Custom Slouchy Beanie", price: 250, tag: "CUSTOM", img: "images/product-2.jpg", desc: "Fully custom. Pick up to 3 colours + add a charm for +R20. Tell us your colours in checkout notes." },
+  { id: 3, name: "Multicolour Slouchy Beanie", price: 280, tag: "HOT DROP", img: "images/product-3.jpg", desc: "Bold multicolour mix. Hot drop - limited stock. No two are exactly the same." },
+  { id: 4, name: "Plain Bucket Hat", price: 150, tag: "EVERYDAY", img: "images/product-4.jpg", desc: "Clean plain bucket. Everyday staple. Lightweight, fits all fits." },
+  { id: 5, name: "Multicolour Bucket Hat", price: 200, tag: "HOT DROP", img: "images/product-5.jpg", desc: "Multicolour bucket hat. Loud, fun, Y2K. Made to order." },
+  { id: 6, name: "Ruffled Bucket Hat", price: 180, tag: "NEW", img: "images/product-6.jpg", desc: "Ruffled edge bucket. Cute + streetwear. New drop." }
+];
+
+const colors = [
+  { name: "Black", hex: "#111111" },
+  { name: "White", hex: "#FFFFFF" },
+  { name: "Pink", hex: "#FF8FAB" },
+  { name: "Red", hex: "#E11D48" },
+  { name: "Blue", hex: "#2563EB" },
+  { name: "Brown", hex: "#8B5E3C" },
+  { name: "Purple", hex: "#9333EA" },
+  { name: "Green", hex: "#16A34A" }
+];
+
+function getCart(){ try{ return JSON.parse(localStorage.getItem('camiyada_cart')) || [] }catch(e){ return [] } }
+function saveCart(c){ localStorage.setItem('camiyada_cart', JSON.stringify(c)); }
+function updateCount(){ document.getElementById('cartCount').textContent = getCart().reduce((s,i)=>s+i.qty,0) }
+
+const id = new URLSearchParams(window.location.search).get('id');
+const p = products.find(x => x.id == id) || products[0];
+let selectedColor = "Black";
+let qty = 1;
+
+document.getElementById('productDetail').innerHTML = `
+  <img src="${p.img}" alt="${p.name}" style="width:100%; height:320px; object-fit:cover; border:3px solid #000; border-radius:20px; margin-top:12px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0 6px;">
+    <h1 style="font-size:24px; font-weight:900; line-height:1.1;">${p.name}</h1>
+    <span class="tag" style="font-size:11px;">${p.tag}</span>
+  </div>
+  <div style="font-size:26px; font-weight:900;">R${p.price}</div>
+  <p style="color:#555; font-size:14px; line-height:1.5; margin:10px 0;">${p.desc}</p>
+
+  <label>Choose Colour: <span id="colorName">${selectedColor}</span></label>
+  <div class="color-dots" id="colorDots"></div>
+
+  <label>Quantity</label>
+  <div class="qty-row">
+    <button onclick="changeQty(-1)">-</button>
+    <b id="qtyVal" style="font-size:18px;">1</b>
+    <button onclick="changeQty(1)">+</button>
+  </div>
+
+  <button class="btn btn-black" onclick="addToCart()">ADD TO CART - R<span id="totalPrice">${p.price}</span></button>
+  <a class="btn btn-blue" href="cart.html">VIEW CART →</a>
+`;
+
+document.getElementById('colorDots').innerHTML = colors.map((c,i) => `
+  <div class="color-dot ${i===0?'active':''}" style="background:${c.hex}" onclick="selectColor('${c.name}', this)"></div>
+`).join('');
+
+function selectColor(name, el){
+  selectedColor = name;
+  document.getElementById('colorName').textContent = name;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+function changeQty(d){
+  qty = Math.max(1, qty + d);
+  document.getElementById('qtyVal').textContent = qty;
+  document.getElementById('totalPrice').textContent = p.price * qty;
+}
+function addToCart(){
+  const cart = getCart();
+  const key = p.id + '-' + selectedColor;
+  const found = cart.find(i => i.key === key);
+  if(found){ found.qty += qty; }
+  else { cart.push({ key, id: p.id, name: p.name, price: p.price, img: p.img, color: selectedColor, qty }); }
+  saveCart(cart);
+  updateCount();
+  alert(p.name + ' (' + selectedColor + ') added to cart!');
+}
+
+updateCount();
+</script>
+
+</body>
+</html>
