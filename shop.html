@@ -321,15 +321,14 @@
     }
 
     .product-thumb {
-      aspect-ratio: 1 / 1;
-      background: var(--surface-alt);
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      background: #ffffff;
       border-bottom: 1px dashed var(--border);
       overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px;
       text-align: center;
       font-size: 11px;
       color: var(--ink-muted);
@@ -340,11 +339,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
+      display: block;
       border-radius: inherit;
-    }
-
-    .product-thumb img.beanie-image {
-      object-position: 50% 28%;
     }
 
     .product-tag {

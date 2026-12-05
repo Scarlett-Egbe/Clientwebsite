@@ -514,6 +514,11 @@
       font-size: 13px;
     }
 
+    .spam-warning {
+      color: #b91c1c;
+      font-weight: 800;
+    }
+
     .whatsapp-confirmation {
       display: inline-block;
       margin-top: 12px;
@@ -566,8 +571,8 @@
     <main class="checkout-main">
       <p class="checkout-error" id="checkoutError" role="alert" hidden></p>
       <div class="checkout-success" id="orderSuccess" role="status" hidden>
-        Thank you for your order! Your order details have been sent to Camiyada Crochets, and a confirmation has been emailed to you. Please check your spam folder if you don't see it in your inbox. Continue on WhatsApp to confirm your order and payment.
-        <a class="whatsapp-confirmation" id="whatsappConfirmation" target="_blank" rel="noopener noreferrer" hidden>Confirm order and payment on WhatsApp</a>
+        Thank you for your order! <strong id="successOrderNumber"></strong> Your order details have been sent to Camiyada Crochets, and a confirmation has been emailed to you. <strong class="spam-warning">Please check your spam folder if you don't see it in your inbox.</strong> Send the order copy to WhatsApp and confirm your payment.
+        <a class="whatsapp-confirmation" id="whatsappConfirmation" target="_blank" rel="noopener noreferrer" hidden>Send order copy on WhatsApp</a>
       </div>
 
       <div class="empty-cart" id="emptyCart" hidden>
@@ -576,10 +581,13 @@
       </div>
 
       <form class="checkout-form" id="checkoutForm" action="https://formsubmit.co/egbescarlett66@gmail.com" method="POST" hidden>
-        <input type="hidden" name="_subject" value="New Camiya's Crochets Order!">
+        <input type="hidden" name="_subject" id="orderEmailSubject" value="New Camiya's Crochets Order!">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_replyto" id="orderReplyToField">
         <input type="hidden" name="_autoresponse" value="Thank you for shopping with Camiya's Crochets! We have received your order. We will contact you to confirm your payment and delivery arrangements. If you don't see this email in your inbox, please check your spam folder. - Camiya's Crochets">
         <input type="hidden" name="_next" id="orderSuccessUrl">
+        <input type="hidden" name="order_number" id="orderNumberField">
+        <input type="hidden" name="order_summary" id="orderSummaryField">
         <input type="hidden" name="order_total" id="orderTotalField">
         <input type="hidden" name="order_details" id="orderDetailsField">
         <input type="hidden" name="order_product" id="orderProductField">
@@ -724,18 +732,39 @@
       checkoutForm.hidden = false;
     }
 
+    function createOrderNumber(date) {
+      const compactDate = date.toISOString().slice(0, 10).replaceAll('-', '');
+      const randomValues = new Uint32Array(1);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(randomValues);
+      } else {
+        randomValues[0] = Math.floor(Math.random() * 4294967295);
+      }
+      const suffix = randomValues[0].toString(36).toUpperCase().padStart(5, '0').slice(-5);
+      return `CAM-${compactDate}-${suffix}`;
+    }
+
     checkoutForm.addEventListener('submit', function (event) {
       if (!checkoutForm.reportValidity()) {
         event.preventDefault();
         return;
       }
 
+      const orderNumber = createOrderNumber(new Date());
       const itemLines = orderCart.map(item => {
         const specs = [item.spec || item.color, item.customTag].filter(Boolean).join(' · ');
         return `- ${item.name}${specs ? ` (${specs})` : ''} × ${item.qty}: R${Number(item.price) * Number(item.qty)}`;
       });
+      const selectedPayment = checkoutForm.querySelector('input[name="payment_method"]:checked').value;
+      const customerName = document.getElementById('customerName').value.trim();
+      const customerEmail = document.getElementById('customerEmail').value.trim();
+      const customerPhone = document.getElementById('customerPhone').value.trim();
+      const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+      const orderNotes = document.getElementById('orderNotes').value.trim();
       document.getElementById('orderDetailsField').value = itemLines.join('\n');
       document.getElementById('orderTotalField').value = `R${orderTotal}`;
+      document.getElementById('orderNumberField').value = orderNumber;
+      document.getElementById('orderEmailSubject').value = `New Camiyada Crochets Order ${orderNumber}`;
       const itemSpecParts = orderCart.map(item =>
         String(item.spec || '').split(' • ').map(part => part.trim()).filter(Boolean)
       );
@@ -758,14 +787,40 @@
         minute: '2-digit',
         hour12: true
       }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
-      document.getElementById('orderDateTimeField').value =
+      const orderDateTime =
         `${dateParts.day} ${dateParts.month} ${dateParts.year}, ${dateParts.hour}:${dateParts.minute} ${dateParts.dayPeriod.toUpperCase()}`;
+      document.getElementById('orderDateTimeField').value = orderDateTime;
+      document.getElementById('orderReplyToField').value =
+        customerEmail;
+
+      const orderSummaryLines = [
+        'CAMIYADA CROCHETS - NEW ORDER',
+        `Order number: ${orderNumber}`,
+        `Date: ${orderDateTime}`,
+        '',
+        `Customer: ${customerName}`,
+        `Email: ${customerEmail}`,
+        `Phone: ${customerPhone}`,
+        `Delivery address: ${deliveryAddress}`,
+        '',
+        'Items:',
+        ...itemLines,
+        '',
+        `Payment method: ${selectedPayment}`,
+        `Delivery: FREE`,
+        `Total: R${orderTotal}`,
+        `Order notes: ${orderNotes || 'None'}`
+      ];
+      const orderSummary = orderSummaryLines.join('\n');
+      document.getElementById('orderSummaryField').value = orderSummary;
+      sessionStorage.setItem('camiyadaLastOrderCopy', orderSummary);
+      sessionStorage.setItem('camiyadaLastOrderNumber', orderNumber);
 
       const successUrl = new URL(window.location.href);
       successUrl.search = '';
       successUrl.hash = '';
       successUrl.searchParams.set('order', 'submitted');
-      const selectedPayment = checkoutForm.querySelector('input[name="payment_method"]:checked').value;
+      successUrl.searchParams.set('orderNumber', orderNumber);
       successUrl.searchParams.set('payment', selectedPayment);
       successUrl.searchParams.set('total', String(orderTotal));
       document.getElementById('orderSuccessUrl').value = successUrl.href;
@@ -777,9 +832,16 @@
       orderSuccessElement.hidden = false;
       const successParams = new URLSearchParams(window.location.search);
       const paymentMethod = successParams.get('payment');
+      const orderNumber = successParams.get('orderNumber')
+        || sessionStorage.getItem('camiyadaLastOrderNumber')
+        || '';
+      document.getElementById('successOrderNumber').textContent =
+        orderNumber ? `Your order number is ${orderNumber}.` : '';
       if (paymentMethod) {
-        const total = successParams.get('total');
-        const paymentMessage = `Hi! I placed an order with Camiyada Crochets${total ? ` for R${total}` : ''}. My selected payment method is ${paymentMethod}. Please confirm my order and let me know how to proceed with payment.`;
+        const orderCopy = sessionStorage.getItem('camiyadaLastOrderCopy');
+        const paymentMessage = orderCopy
+          ? `${orderCopy}\n\nPlease confirm my order and payment.`
+          : `Hi! I placed order ${orderNumber} with Camiyada Crochets. Payment method: ${paymentMethod}. Please confirm my order.`;
         const whatsappLink = document.getElementById('whatsappConfirmation');
         whatsappLink.href = `https://wa.me/27672140968?text=${encodeURIComponent(paymentMessage)}`;
         whatsappLink.hidden = false;

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,15 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Product & Custom Builder — Camiyada Crochets</title>
 
-  <!-- Boutique Display Serif + Clean Mobile UI Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ================================
-       1. CSS VARIABLES & RESET
-    ================================= */
+    /* 1. CSS VARIABLES & RESET */
+
     :root {
       --bg: #ffffff;
       --surface: #f8fafc;
@@ -76,9 +75,8 @@
       flex-direction: column;
     }
 
-    /* ================================
-       2. STICKY NAVBAR
-    ================================= */
+    /* 2. STICKY NAVBAR */
+
     .navbar {
       position: sticky;
       top: 0;
@@ -166,44 +164,50 @@
       justify-content: center;
     }
 
-    /* ================================
-       3. GALLERY & MODE SWITCHER
-    ================================= */
+    /* 3. GALLERY & MODE SWITCHER */
+
     .gallery-wrap {
       padding: 14px 16px 0;
     }
 
+    /* MAIN IMAGE BOX */
+
     .main-photo {
-      aspect-ratio: 4 / 3;
       width: 100%;
+      aspect-ratio: 4 / 3;
       border-radius: var(--radius-lg);
       background: var(--surface-alt);
       border: 1.5px dashed var(--border-strong);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px;
       position: relative;
       overflow: hidden;
+      padding: 0;
+      display: block;
     }
 
+    /* IMAGE FILLS THE ENTIRE BOX */
+
     .main-photo img {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
+      padding: 0;
       border-radius: inherit;
     }
 
     .main-photo.beanie-photo img {
-      object-position: 50% 0%;
+      object-fit: cover;
+      object-position: center top;
     }
 
     .photo-pill {
       position: absolute;
       top: 10px;
       left: 10px;
+      z-index: 2;
       padding: 3px 9px;
       border-radius: var(--radius-pill);
       background: #ffffff;
@@ -211,6 +215,10 @@
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
+    }
+
+    #gallery-sub {
+      z-index: 2;
     }
 
     .thumb-strip {
@@ -273,9 +281,8 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
 
-    /* ================================
-       4. PRODUCT HEADER & OPTIONS
-    ================================= */
+    /* 4. PRODUCT HEADER & OPTIONS */
+
     .product-section {
       padding: 16px;
       border-bottom: 1px solid var(--border);
@@ -367,9 +374,8 @@
       display: inline-block;
     }
 
-    /* ================================
-       5. CUSTOM ORDER BUILDER PANEL
-    ================================= */
+    /* 5. CUSTOM ORDER BUILDER PANEL */
+
     .custom-panel {
       margin-top: 16px;
       padding: 14px;
@@ -462,9 +468,8 @@
       font-weight: 600;
     }
 
-    /* ================================
-       6. TURNAROUND & SPECS ACCORDION
-    ================================= */
+    /* 6. TURNAROUND & SPECS */
+
     .info-section {
       padding: 16px;
       display: flex;
@@ -491,9 +496,8 @@
       color: var(--ink-muted);
     }
 
-    /* ================================
-       7. STICKY BOTTOM ADD-TO-CART BAR
-    ================================= */
+    /* 7. STICKY BOTTOM ADD-TO-CART BAR */
+
     .sticky-cta {
       position: fixed;
       left: 50%;
@@ -523,15 +527,19 @@
     }
   </style>
 </head>
+
 <body>
   <div class="page-shell">
 
     <!-- 1. STICKY NAVBAR -->
+
     <header class="navbar">
       <a href="shop.html" class="nav-btn" aria-label="Back to Shop">←</a>
 
       <a href="index.html" class="nav-brand">
-        <div class="nav-logo-slot"><img src="images/logo.png" alt="Camiyada Crochets logo"></div>
+        <div class="nav-logo-slot">
+          <img src="images/logo.png" alt="Camiyada Crochets logo">
+        </div>
         <span class="nav-wordmark">Camiyada Crochets</span>
       </a>
 
@@ -542,31 +550,93 @@
     </header>
 
     <main>
+
       <!-- 2. PHOTO GALLERY -->
+
       <div class="gallery-wrap">
+
         <div class="main-photo">
           <span class="photo-pill" id="gallery-pill">Standard Item</span>
-          <img id="main-product-image" src="images/newimage.png" alt="Crochet slouchy beanie">
+
+          <img
+            id="main-product-image"
+            src="images/newimage.png"
+            alt="Crochet slouchy beanie"
+          >
+
           <span id="gallery-title" hidden></span>
-          <span style="font-size:11px; color:var(--ink-muted); margin-top:4px; position:absolute; bottom:8px; left:8px; background:#fff; padding:3px 7px; border-radius:999px;" id="gallery-sub">Tap thumbnails to preview angles</span>
+
+          <span
+            style="font-size:11px; color:var(--ink-muted); margin-top:4px; position:absolute; bottom:8px; left:8px; background:#fff; padding:3px 7px; border-radius:999px;"
+            id="gallery-sub"
+          >
+            Tap thumbnails to preview angles
+          </span>
         </div>
 
         <div class="thumb-strip">
-          <button type="button" class="thumb-box active" data-view="Front View" data-image="images/newimage.png"><img src="images/newimage.png" alt="Beanie front view" style="object-position:50% 8%;transform:scale(2.15);"></button>
-          <button type="button" class="thumb-box" data-view="Beanie Detail" data-image="images/newimage.png"><img src="images/newimage.png" alt="Beanie detail" style="object-position:50% 25%;transform:scale(1.7);"></button>
-          <button type="button" class="thumb-box" data-view="Beanie Fit" data-image="images/newimage.png"><img src="images/newimage.png" alt="Beanie fit" style="object-position:50% 18%;transform:scale(1.45);"></button>
+
+          <button
+            type="button"
+            class="thumb-box active"
+            data-view="Front View"
+            data-image="images/newimage.png"
+          >
+            <img
+              src="images/newimage.png"
+              alt="Beanie front view"
+              style="object-position:50% 8%;transform:scale(2.15);"
+            >
+          </button>
+
+          <button
+            type="button"
+            class="thumb-box"
+            data-view="Beanie Detail"
+            data-image="images/newimage.png"
+          >
+            <img
+              src="images/newimage.png"
+              alt="Beanie detail"
+              style="object-position:50% 25%;transform:scale(1.7);"
+            >
+          </button>
+
+          <button
+            type="button"
+            class="thumb-box"
+            data-view="Beanie Fit"
+            data-image="images/newimage.png"
+            >
+            <img
+              src="images/newimage.png"
+              alt="Beanie fit"
+              style="object-position:50% 18%;transform:scale(1.45);"
+            >
+          </button>
+
         </div>
       </div>
 
       <!-- 3. STANDARD VS CUSTOM ORDER MODE TOGGLE -->
+
       <div class="mode-switch" role="tablist" aria-label="Order Type">
-        <button type="button" class="mode-btn active" id="mode-standard">Standard Piece</button>
-        <button type="button" class="mode-btn" id="mode-custom">✦ Custom Order</button>
+        <button type="button" class="mode-btn active" id="mode-standard">
+          Standard Piece
+        </button>
+
+        <button type="button" class="mode-btn" id="mode-custom">
+          ✦ Custom Order
+        </button>
       </div>
 
       <!-- 4. PRODUCT DETAILS & CONFIGURATION -->
+
       <section class="product-section">
-        <h1 class="product-title" id="product-title">Multi-Colour Bucket Hat</h1>
+
+        <h1 class="product-title" id="product-title">
+          Multi-Colour Bucket Hat
+        </h1>
 
         <div class="price-row">
           <span class="price-tag" id="product-price">R180</span>
@@ -574,103 +644,177 @@
         </div>
 
         <p class="product-desc" id="product-desc">
-          Hand-crocheted in soft, breathable yarn with neat stitch tension. Switch to Custom Order to pick your own colour combo, initials, or charms.
+          Hand-crocheted in soft, breathable yarn with neat stitch tension.
+          Switch to Custom Order to pick your own colour combo, initials, or charms.
         </p>
 
-        <!-- Size Selection -->
+        <!-- SIZE SELECTION -->
+
         <div class="option-group">
           <span class="option-label">1. Select Fit / Size</span>
+
           <div class="chip-row" id="size-chips">
-            <button type="button" class="option-chip" data-size="Youth / Teen">Youth / Teen</button>
-            <button type="button" class="option-chip active" data-size="Adult Standard">Adult Standard</button>
-            <button type="button" class="option-chip" data-size="Slouchy Relaxed">Slouchy Relaxed</button>
+            <button type="button" class="option-chip" data-size="Youth / Teen">
+              Youth / Teen
+            </button>
+
+            <button type="button" class="option-chip active" data-size="Adult Standard">
+              Adult Standard
+            </button>
+
+            <button type="button" class="option-chip" data-size="Slouchy Relaxed">
+              Slouchy Relaxed
+            </button>
           </div>
         </div>
 
-        <!-- Primary Yarn Colour -->
+        <!-- PRIMARY YARN COLOUR -->
+
         <div class="option-group">
           <span class="option-label">2. Primary Yarn Colour</span>
+
           <div class="chip-row" id="color-chips">
+
             <button type="button" class="option-chip active" data-color="Cream">
-              <span class="swatch-dot" style="background:#f5f0e6;"></span> Cream
+              <span class="swatch-dot" style="background:#f5f0e6;"></span>
+              Cream
             </button>
+
             <button type="button" class="option-chip" data-color="Jet Black">
-              <span class="swatch-dot" style="background:#111827;"></span> Jet Black
+              <span class="swatch-dot" style="background:#111827;"></span>
+              Jet Black
             </button>
+
             <button type="button" class="option-chip" data-color="Rose Pink">
-              <span class="swatch-dot" style="background:#f472b6;"></span> Rose Pink
+              <span class="swatch-dot" style="background:#f472b6;"></span>
+              Rose Pink
             </button>
+
             <button type="button" class="option-chip" data-color="Sage Green">
-              <span class="swatch-dot" style="background:#4ade80;"></span> Sage Green
+              <span class="swatch-dot" style="background:#4ade80;"></span>
+              Sage Green
             </button>
+
             <button type="button" class="option-chip" data-color="Sky Blue">
-              <span class="swatch-dot" style="background:#60a5fa;"></span> Sky Blue
+              <span class="swatch-dot" style="background:#60a5fa;"></span>
+              Sky Blue
             </button>
+
           </div>
         </div>
 
         <!-- CUSTOM ORDER BUILDER PANEL -->
+
         <div class="custom-panel" id="custom-panel">
+
           <div class="custom-panel-header">
             <strong>✦ Custom Order Builder</strong>
             <span>Base R200</span>
           </div>
 
           <div>
-            <label class="field-label" for="base-style">Base Headwear Style</label>
+            <label class="field-label" for="base-style">
+              Base Headwear Style
+            </label>
+
             <select id="base-style" class="input-control">
-              <option value="Bucket Hat" data-base="200">Bucket Hat (R200)</option>
-              <option value="Ruffled Brim Bucket Hat" data-base="210">Ruffled Brim Bucket Hat (R210)</option>
-              <option value="Slouchy Beanie" data-base="200">Slouchy Beanie (R200)</option>
+              <option value="Bucket Hat" data-base="200">
+                Bucket Hat (R200)
+              </option>
+
+              <option value="Ruffled Brim Bucket Hat" data-base="210">
+                Ruffled Brim Bucket Hat (R210)
+              </option>
+
+              <option value="Slouchy Beanie" data-base="200">
+                Slouchy Beanie (R200)
+              </option>
             </select>
           </div>
 
           <div class="field-grid">
+
             <div>
-              <label class="field-label" for="secondary-color">2nd / Accent Yarn</label>
-              <input type="text" id="secondary-color" class="input-control" placeholder="e.g. Baby Blue & White" />
+              <label class="field-label" for="secondary-color">
+                2nd / Accent Yarn
+              </label>
+
+              <input
+                type="text"
+                id="secondary-color"
+                class="input-control"
+                placeholder="e.g. Baby Blue & White"
+              >
             </div>
+
             <div>
-              <label class="field-label" for="custom-initials">Initials (+R20)</label>
-              <input type="text" id="custom-initials" class="input-control" maxlength="8" placeholder="e.g. YJ3" />
+              <label class="field-label" for="custom-initials">
+                Initials (+R20)
+              </label>
+
+              <input
+                type="text"
+                id="custom-initials"
+                class="input-control"
+                maxlength="8"
+                placeholder="e.g. YJ3"
+              >
             </div>
+
           </div>
 
           <div class="addon-list">
+
             <label class="addon-row">
               <span class="addon-left">
-                <input type="checkbox" id="addon-charm" />
+                <input type="checkbox" id="addon-charm">
                 <span>Add Cute Charm / Flower Accent</span>
               </span>
+
               <strong>+R20</strong>
             </label>
+
           </div>
 
           <div style="margin-top:10px;">
-            <label class="field-label" for="custom-notes">Design / Pattern Notes</label>
+            <label class="field-label" for="custom-notes">
+              Design / Pattern Notes
+            </label>
+
             <textarea
               id="custom-notes"
               class="textarea-control"
               placeholder="Describe stripe order, brim length, or vibe..."
             ></textarea>
           </div>
+
         </div>
       </section>
 
-      <!-- 6. TURNAROUND & CARE INFO -->
+      <!-- 5. TURNAROUND & CARE INFO -->
+
       <section class="info-section">
+
         <div class="info-card">
           <strong>Handmade Turnaround: 3–4 Working Days</strong>
-          <span>Each piece is crocheted fresh to order after payment confirmation.</span>
+          <span>
+            Each piece is crocheted fresh to order after payment confirmation.
+          </span>
         </div>
+
         <div class="info-card">
           <strong>Free Delivery Across South Africa: 5–7 Working Days</strong>
-          <span>Tracked nationwide delivery included at no extra cost.</span>
+          <span>
+            Tracked nationwide delivery included at no extra cost.
+          </span>
         </div>
+
       </section>
+
     </main>
 
-    <!-- 7. STICKY BOTTOM ADD-TO-CART BAR -->
+    <!-- 6. STICKY BOTTOM ADD-TO-CART BAR -->
+
     <div class="sticky-cta">
       <button type="button" class="cta-btn" id="add-to-cart-btn">
         <span id="cta-label">Add to Cart</span>
@@ -681,7 +825,11 @@
   </div>
 
   <script>
+
+    /* PRODUCT CATALOGUE */
+
     const CATALOG = {
+
       'plain-bucket': {
         title: 'Plain Crochet Bucket Hat',
         basePrice: 150,
@@ -689,6 +837,7 @@
         customDefault: false,
         image: 'images/shenai.png'
       },
+
       'multi-bucket': {
         title: 'Multi-Colour Bucket Hat',
         basePrice: 180,
@@ -696,6 +845,7 @@
         customDefault: false,
         image: 'images/image1.png'
       },
+
       'ruffled-hat': {
         title: 'Ruffled Brim Bucket Hat',
         basePrice: 180,
@@ -703,6 +853,7 @@
         customDefault: false,
         image: 'images/spido.png'
       },
+
       'slouchy-beanie': {
         title: '"Fyn Shyt" Slouchy Beanie',
         basePrice: 180,
@@ -710,6 +861,7 @@
         customDefault: false,
         image: 'images/spidey.png'
       },
+
       'spiderweb-beanie': {
         title: 'Spiderweb Slouchy Beanie',
         basePrice: 180,
@@ -717,6 +869,7 @@
         customDefault: false,
         image: 'images/newimage.png'
       },
+
       'bundle-set': {
         title: 'Hat + Matching Beanie Duo',
         basePrice: 320,
@@ -724,7 +877,10 @@
         customDefault: false,
         image: 'images/image1.png'
       }
+
     };
+
+    /* GET PRODUCT FROM URL */
 
     const params = new URLSearchParams(window.location.search);
     const productId = params.get('id') || 'multi-bucket';
@@ -735,13 +891,18 @@
     let isCustom = startCustom;
     let selectedSize = 'Adult Standard';
     let selectedColor = 'Cream';
+
     const cartStorageKey = 'camiyada_cart';
+
+    /* LOAD CART */
 
     function loadCartItems() {
       const savedCart = localStorage.getItem(cartStorageKey);
+
       if (!savedCart) return [];
 
       const cart = JSON.parse(savedCart);
+
       if (!Array.isArray(cart)) {
         throw new Error('Saved cart data is not valid.');
       }
@@ -750,121 +911,227 @@
     }
 
     let cartItems = [];
+
     try {
       cartItems = loadCartItems();
     } catch (error) {
       console.error('Unable to load saved cart items.', error);
     }
-    let cartCount = cartItems.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+
+    let cartCount = cartItems.reduce(
+      (sum, item) => sum + Number(item.qty || 0),
+      0
+    );
+
+    /* GET PAGE ELEMENTS */
 
     const modeStandardBtn = document.getElementById('mode-standard');
     const modeCustomBtn = document.getElementById('mode-custom');
     const customPanel = document.getElementById('custom-panel');
+
     const galleryPill = document.getElementById('gallery-pill');
     const galleryTitle = document.getElementById('gallery-title');
+
     const titleEl = document.getElementById('product-title');
     const descEl = document.getElementById('product-desc');
     const priceEl = document.getElementById('product-price');
+
     const ctaLabel = document.getElementById('cta-label');
     const ctaTotal = document.getElementById('cta-total');
+
     const badgeEl = document.getElementById('cart-count');
 
     const baseStyleSelect = document.getElementById('base-style');
     const initialsInput = document.getElementById('custom-initials');
     const charmCheckbox = document.getElementById('addon-charm');
 
+    /* CALCULATE TOTAL PRICE */
+
     function computeTotal() {
+
       if (!isCustom) {
         return itemData.basePrice;
       }
-      const chosenOption = baseStyleSelect.options[baseStyleSelect.selectedIndex];
+
+      const chosenOption =
+        baseStyleSelect.options[baseStyleSelect.selectedIndex];
+
       let total = Number(chosenOption?.dataset.base || 200);
+
       if (initialsInput.value.trim().length > 0) {
         total += 20;
       }
+
       if (charmCheckbox.checked) {
         total += 20;
       }
+
       return total;
     }
 
+    /* UPDATE PAGE CONTENT */
+
     function syncUI() {
+
       badgeEl.textContent = cartCount;
-      localStorage.setItem('camiyadaCartCount', String(cartCount));
+
+      localStorage.setItem(
+        'camiyadaCartCount',
+        String(cartCount)
+      );
 
       modeStandardBtn.classList.toggle('active', !isCustom);
       modeCustomBtn.classList.toggle('active', isCustom);
+
       customPanel.classList.toggle('visible', isCustom);
 
       if (isCustom) {
+
         titleEl.textContent = 'Custom Headwear Order';
-        descEl.textContent = 'Personalize your base style, yarn shades, initials, and charm details. Handmade in 3–4 working days.';
+
+        descEl.textContent =
+          'Personalize your base style, yarn shades, initials, and charm details. Handmade in 3–4 working days.';
+
         galleryPill.textContent = 'Custom Builder';
-        galleryTitle.textContent = `[Custom ${baseStyleSelect.value} Preview]`;
-        document.getElementById('main-product-image').src = 'images/shenai.png';
+
+        galleryTitle.textContent =
+          `[Custom ${baseStyleSelect.value} Preview]`;
+
+        document.getElementById('main-product-image').src =
+          'images/shenai.png';
+
         document.querySelector('.main-photo').classList.remove('beanie-photo');
+
         ctaLabel.textContent = 'Add Custom Order';
+
       } else {
+
         titleEl.textContent = itemData.title;
         descEl.textContent = itemData.desc;
+
         galleryPill.textContent = 'Standard Item';
-        galleryTitle.textContent = `[${itemData.title} — ${selectedColor}]`;
-        document.getElementById('main-product-image').src = itemData.image;
-        document.querySelector('.main-photo').classList.toggle('beanie-photo', productId === 'slouchy-beanie' || productId === 'spiderweb-beanie');
+
+        galleryTitle.textContent =
+          `[${itemData.title} — ${selectedColor}]`;
+
+        document.getElementById('main-product-image').src =
+          itemData.image;
+
+        document.querySelector('.main-photo').classList.toggle(
+          'beanie-photo',
+          productId === 'slouchy-beanie' ||
+          productId === 'spiderweb-beanie'
+        );
+
         ctaLabel.textContent = 'Add to Cart';
       }
 
       const total = computeTotal();
+
       priceEl.textContent = `R${total}`;
       ctaTotal.textContent = `R${total} →`;
     }
+
+    /* STANDARD ORDER BUTTON */
 
     modeStandardBtn.addEventListener('click', () => {
       isCustom = false;
       syncUI();
     });
 
+    /* CUSTOM ORDER BUTTON */
+
     modeCustomBtn.addEventListener('click', () => {
       isCustom = true;
       syncUI();
     });
 
+    /* SIZE SELECTION */
+
     document.querySelectorAll('#size-chips .option-chip').forEach((chip) => {
+
       chip.addEventListener('click', () => {
-        document.querySelectorAll('#size-chips .option-chip').forEach((c) => c.classList.remove('active'));
+
+        document.querySelectorAll('#size-chips .option-chip').forEach((c) => {
+          c.classList.remove('active');
+        });
+
         chip.classList.add('active');
+
         selectedSize = chip.dataset.size;
+
       });
+
     });
+
+    /* COLOUR SELECTION */
 
     document.querySelectorAll('#color-chips .option-chip').forEach((chip) => {
+
       chip.addEventListener('click', () => {
-        document.querySelectorAll('#color-chips .option-chip').forEach((c) => c.classList.remove('active'));
+
+        document.querySelectorAll('#color-chips .option-chip').forEach((c) => {
+          c.classList.remove('active');
+        });
+
         chip.classList.add('active');
+
         selectedColor = chip.dataset.color;
+
         syncUI();
+
       });
+
     });
 
+    /* PRODUCT IMAGE THUMBNAILS */
+
     document.querySelectorAll('.thumb-box').forEach((thumb) => {
+
       thumb.addEventListener('click', () => {
-        document.querySelectorAll('.thumb-box').forEach((t) => t.classList.remove('active'));
+
+        document.querySelectorAll('.thumb-box').forEach((t) => {
+          t.classList.remove('active');
+        });
+
         thumb.classList.add('active');
-        document.getElementById('main-product-image').src = thumb.dataset.image;
-        document.getElementById('gallery-sub').textContent = `Viewing: ${thumb.dataset.view}`;
+
+        document.getElementById('main-product-image').src =
+          thumb.dataset.image;
+
+        document.getElementById('gallery-sub').textContent =
+          `Viewing: ${thumb.dataset.view}`;
+
       });
+
     });
+
+    /* CUSTOM ORDER INPUTS */
 
     baseStyleSelect.addEventListener('change', syncUI);
     initialsInput.addEventListener('input', syncUI);
     charmCheckbox.addEventListener('change', syncUI);
 
+    /* ADD PRODUCT TO CART */
+
     document.getElementById('add-to-cart-btn').addEventListener('click', () => {
-      const customNotes = document.getElementById('custom-notes').value.trim();
+
+      const customNotes =
+        document.getElementById('custom-notes').value.trim();
+
       const customDetails = [];
-      if (initialsInput.value.trim()) customDetails.push(`Initials: ${initialsInput.value.trim()}`);
-      if (charmCheckbox.checked) customDetails.push('Charm add-on (+R20)');
-      if (customNotes) customDetails.push(customNotes);
+
+      if (initialsInput.value.trim()) {
+        customDetails.push(`Initials: ${initialsInput.value.trim()}`);
+      }
+
+      if (charmCheckbox.checked) {
+        customDetails.push('Charm add-on (+R20)');
+      }
+
+      if (customNotes) {
+        customDetails.push(customNotes);
+      }
 
       const itemKey = JSON.stringify([
         productId,
@@ -876,46 +1143,92 @@
         isCustom && charmCheckbox.checked,
         isCustom ? customNotes : ''
       ]);
+
       const newItem = {
+
         id: itemKey,
         key: itemKey,
-        name: isCustom ? `Custom ${baseStyleSelect.value}` : itemData.title,
+
+        name: isCustom
+          ? `Custom ${baseStyleSelect.value}`
+          : itemData.title,
+
         spec: isCustom
           ? `${baseStyleSelect.value} • ${selectedSize} • ${selectedColor}`
           : `${selectedSize} • ${selectedColor}`,
-        customTag: isCustom ? customDetails.join(' • ') || 'Custom order' : '',
+
+        customTag: isCustom
+          ? customDetails.join(' • ') || 'Custom order'
+          : '',
+
         price: computeTotal(),
         color: selectedColor,
         qty: 1
+
       };
+
       const nextCart = [...cartItems];
-      const existingItem = nextCart.find(item => item.key === itemKey);
+
+      const existingItem = nextCart.find(
+        item => item.key === itemKey
+      );
+
       if (existingItem) {
+
         existingItem.qty = Number(existingItem.qty) + 1;
+
       } else {
+
         nextCart.push(newItem);
+
       }
 
       try {
-        localStorage.setItem(cartStorageKey, JSON.stringify(nextCart));
+
+        localStorage.setItem(
+          cartStorageKey,
+          JSON.stringify(nextCart)
+        );
+
         cartItems = nextCart;
-        cartCount = cartItems.reduce((sum, item) => sum + Number(item.qty), 0);
+
+        cartCount = cartItems.reduce(
+          (sum, item) => sum + Number(item.qty),
+          0
+        );
+
         syncUI();
+
       } catch (error) {
+
         console.error('Unable to save cart item.', error);
-        alert('Your item could not be saved to the cart. Please try again.');
+
+        alert(
+          'Your item could not be saved to the cart. Please try again.'
+        );
+
         return;
+
       }
 
       const btn = document.getElementById('add-to-cart-btn');
+
       const prevHtml = btn.innerHTML;
-      btn.innerHTML = '<span>✓ Added to Cart</span><span>View Cart →</span>';
+
+      btn.innerHTML =
+        '<span>✓ Added to Cart</span><span>View Cart →</span>';
+
       setTimeout(() => {
         btn.innerHTML = prevHtml;
       }, 1100);
+
     });
 
+    /* INITIALISE PAGE */
+
     syncUI();
+
   </script>
+
 </body>
 </html>
