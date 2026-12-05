@@ -324,6 +324,7 @@
       aspect-ratio: 1 / 1;
       background: var(--surface-alt);
       border-bottom: 1px dashed var(--border);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -340,6 +341,10 @@
       height: 100%;
       object-fit: cover;
       border-radius: inherit;
+    }
+
+    .product-thumb img.beanie-image {
+      object-position: 50% 28%;
     }
 
     .product-tag {
@@ -497,7 +502,7 @@
         </div>
 
         <div class="filter-pills" id="filter-pills">
-          <button class="pill active" data-cat="all">All (6)</button>
+          <button class="pill active" data-cat="all">All (7)</button>
           <button class="pill" data-cat="bucket">Bucket Hats</button>
           <button class="pill" data-cat="ruffled">Ruffled Hats</button>
           <button class="pill" data-cat="beanies">Slouchy Beanies</button>
@@ -547,7 +552,7 @@
         meta: 'Solid yarn • Adult / Teen',
         price: 150,
         url: 'product.html?id=plain-bucket',
-        image: 'images/spidey.png'
+        image: 'images/shenai.png'
       },
       {
         id: 'multi-bucket',
@@ -577,7 +582,17 @@
         meta: 'Relaxed fit • All-season knit',
         price: 180,
         url: 'product.html?id=slouchy-beanie',
-        image: 'images/shenai.png'
+        image: 'images/spidey.png'
+      },
+      {
+        id: 'spiderweb-beanie',
+        name: 'Spiderweb Slouchy Beanie',
+        category: 'beanies',
+        tag: 'Character',
+        meta: 'Slouch fit • Character detail',
+        price: 180,
+        url: 'product.html?id=spiderweb-beanie',
+        image: 'images/newimage.png'
       },
       {
         id: 'custom-headwear',
@@ -602,7 +617,27 @@
     ];
 
     let activeCategory = 'all';
-    let cartCount = Number(localStorage.getItem('camiyadaCartCount') || 0);
+    const cartStorageKey = 'camiyada_cart';
+
+    function loadCartItems() {
+      const savedCart = localStorage.getItem(cartStorageKey);
+      if (!savedCart) return [];
+
+      const cart = JSON.parse(savedCart);
+      if (!Array.isArray(cart)) {
+        throw new Error('Saved cart data is not valid.');
+      }
+
+      return cart;
+    }
+
+    let cartItems = [];
+    try {
+      cartItems = loadCartItems();
+    } catch (error) {
+      console.error('Unable to load saved cart items.', error);
+    }
+    let cartCount = cartItems.reduce((sum, item) => sum + Number(item.qty || 0), 0);
 
     const gridEl = document.getElementById('product-grid');
     const resultsLabel = document.getElementById('results-label');
@@ -610,6 +645,16 @@
     const sortSelect = document.getElementById('sort-select');
     const pills = document.querySelectorAll('.pill');
     const badgeEl = document.getElementById('cart-count');
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
 
     function updateBadge() {
       badgeEl.textContent = cartCount;
@@ -649,7 +694,7 @@
           <article class="product-card">
             <div class="product-thumb">
               <span class="product-tag">${item.tag}</span>
-              <img src="${item.image}" alt="${item.name}"${item.id === 'slouchy-beanie' ? ' style="object-position:50% 8%;transform:scale(2.15);" ' : ''}>
+              <img src="${item.image}" alt="${escapeHtml(item.name)}"${item.category === 'beanies' ? ' class="beanie-image"' : ''}>
             </div>
             <div class="product-body">
               <h2 class="product-name">${item.name}</h2>
@@ -657,7 +702,7 @@
               <span class="product-price">R${item.price}${item.category === 'custom' && item.id === 'custom-headwear' ? '+' : ''}</span>
               <div class="card-actions">
                 <a href="${item.url}" class="btn-view">${item.category === 'custom' ? 'Customize' : 'View / Options'}</a>
-                <button type="button" class="btn-quick-add" data-add="${item.name}">+ Quick Add</button>
+                <button type="button" class="btn-quick-add" data-add="${item.id}">+ Quick Add</button>
               </div>
             </div>
           </article>
@@ -667,8 +712,38 @@
 
       document.querySelectorAll('.btn-quick-add').forEach((btn) => {
         btn.addEventListener('click', () => {
-          cartCount += 1;
-          updateBadge();
+          const item = list.find((product) => product.id === btn.dataset.add);
+          if (!item) return;
+
+          const itemKey = JSON.stringify([item.id, false, 'Adult Standard', 'Cream', '', '', false, '']);
+          const nextCart = [...cartItems];
+          const existingItem = nextCart.find((cartItem) => cartItem.key === itemKey);
+          if (existingItem) {
+            existingItem.qty = Number(existingItem.qty) + 1;
+          } else {
+            nextCart.push({
+              id: itemKey,
+              key: itemKey,
+              name: item.name,
+              spec: 'Adult Standard • Cream',
+              customTag: '',
+              price: item.price,
+              color: 'Cream',
+              qty: 1
+            });
+          }
+
+          try {
+            localStorage.setItem(cartStorageKey, JSON.stringify(nextCart));
+            cartItems = nextCart;
+            cartCount = cartItems.reduce((sum, cartItem) => sum + Number(cartItem.qty), 0);
+            updateBadge();
+          } catch (error) {
+            console.error('Unable to save cart item.', error);
+            alert('Your item could not be saved to the cart. Please try again.');
+            return;
+          }
+
           const original = btn.textContent;
           btn.textContent = 'Added ✓';
           setTimeout(() => {

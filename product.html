@@ -546,15 +546,15 @@
       <div class="gallery-wrap">
         <div class="main-photo">
           <span class="photo-pill" id="gallery-pill">Standard Item</span>
-          <img id="main-product-image" src="images/spidey.png" alt="Crochet slouchy beanie">
+          <img id="main-product-image" src="images/newimage.png" alt="Crochet slouchy beanie">
           <span id="gallery-title" hidden></span>
           <span style="font-size:11px; color:var(--ink-muted); margin-top:4px; position:absolute; bottom:8px; left:8px; background:#fff; padding:3px 7px; border-radius:999px;" id="gallery-sub">Tap thumbnails to preview angles</span>
         </div>
 
         <div class="thumb-strip">
-          <button type="button" class="thumb-box active" data-view="Front View" data-image="images/spidey.png"><img src="images/spidey.png" alt="Beanie front view" style="object-position:50% 8%;transform:scale(2.15);"></button>
-          <button type="button" class="thumb-box" data-view="Beanie Detail" data-image="images/spidey.png"><img src="images/spidey.png" alt="Beanie detail" style="object-position:50% 25%;transform:scale(1.7);"></button>
-          <button type="button" class="thumb-box" data-view="Beanie Fit" data-image="images/spidey.png"><img src="images/spidey.png" alt="Beanie fit" style="object-position:50% 18%;transform:scale(1.45);"></button>
+          <button type="button" class="thumb-box active" data-view="Front View" data-image="images/newimage.png"><img src="images/newimage.png" alt="Beanie front view" style="object-position:50% 8%;transform:scale(2.15);"></button>
+          <button type="button" class="thumb-box" data-view="Beanie Detail" data-image="images/newimage.png"><img src="images/newimage.png" alt="Beanie detail" style="object-position:50% 25%;transform:scale(1.7);"></button>
+          <button type="button" class="thumb-box" data-view="Beanie Fit" data-image="images/newimage.png"><img src="images/newimage.png" alt="Beanie fit" style="object-position:50% 18%;transform:scale(1.45);"></button>
         </div>
       </div>
 
@@ -710,6 +710,13 @@
         customDefault: false,
         image: 'images/spidey.png'
       },
+      'spiderweb-beanie': {
+        title: 'Spiderweb Slouchy Beanie',
+        basePrice: 180,
+        desc: 'A character-inspired crochet beanie with a relaxed slouch fit.',
+        customDefault: false,
+        image: 'images/newimage.png'
+      },
       'bundle-set': {
         title: 'Hat + Matching Beanie Duo',
         basePrice: 320,
@@ -803,7 +810,7 @@
         galleryPill.textContent = 'Standard Item';
         galleryTitle.textContent = `[${itemData.title} — ${selectedColor}]`;
         document.getElementById('main-product-image').src = itemData.image;
-        document.querySelector('.main-photo').classList.toggle('beanie-photo', productId === 'slouchy-beanie');
+        document.querySelector('.main-photo').classList.toggle('beanie-photo', productId === 'slouchy-beanie' || productId === 'spiderweb-beanie');
         ctaLabel.textContent = 'Add to Cart';
       }
 
