@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — Camiyada Crochets</title>
+
+  <!-- Boutique Display Serif + Clean Mobile UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       1. CSS VARIABLES & RESET
+    ================================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #e2e8f0;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .page-shell {
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================================
+       2. STICKY NAVBAR
+    ================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-logo-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .nav-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================================
+       3. CART HEADER
+    ================================= */
+    .cart-header {
+      padding: 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 25px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .cart-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .continue-link {
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* ================================
+       4. CART ITEMS LIST
+    ================================= */
+    .items-section {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .item-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 10px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .remove-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 2px 4px;
+    }
+
+    .item-spec {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .custom-chip {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-bottom {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .add-custom-row {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .add-custom-row strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .add-custom-row span {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .small-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .empty-cart {
+      padding: 32px 16px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ================================
+       5. PROMO & SUMMARY FOOTER
+    ================================= */
+    .summary-section {
+      padding: 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .promo-input {
+      flex: 1;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .promo-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--ink);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .promo-msg {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    .totals-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .total-line.grand {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .checkout-cta {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="navbar">
+      <a href="shop.html" class="nav-btn" aria-label="Back to Shop">←</a>
+
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo-slot"><img src="images/logo.png" alt="Camiyada Crochets logo"></div>
+        <span class="nav-wordmark">Camiyada Crochets</span>
+      </a>
+
+      <a href="cart.html" class="nav-btn" aria-label="Cart Items">
+        🛒
+        <span class="cart-badge" id="cart-count">2</span>
+      </a>
+    </header>
+
+    <main style="display:flex; flex-direction:column; flex:1;">
+      <!-- 2. CART HEADER -->
+      <section class="cart-header">
+        <div>
+          <h1 class="cart-title">Your Cart</h1>
+          <p class="cart-sub" id="cart-subtitle">2 items • Free delivery across South Africa</p>
+        </div>
+        <a href="shop.html" class="continue-link">Keep shopping</a>
+      </section>
+
+      <!-- 3. CART ITEMS -->
+      <section class="items-section" id="items-section"></section>
+
+      <!-- 4. PROMO CODE & TOTALS SUMMARY -->
+      <section class="summary-section">
+        <div class="promo-row">
+          <input
+            type="text"
+            id="promo-input"
+            class="promo-input"
+            placeholder="Promo code (try CAMI10)"
+            aria-label="Promo code"
+          />
+          <button type="button" class="promo-btn" id="apply-promo-btn">Apply</button>
+        </div>
+        <p class="promo-msg" id="promo-msg" style="display:none;"></p>
+
+        <div class="totals-box">
+          <div class="total-line">
+            <span>Subtotal</span>
+            <span id="subtotal-val">R400</span>
+          </div>
+          <div class="total-line" id="discount-row" style="display:none;">
+            <span>Discount (10%)</span>
+            <span id="discount-val">-R0</span>
+          </div>
+          <div class="total-line">
+            <span>Nationwide SA Delivery</span>
+            <strong>FREE (R0)</strong>
+          </div>
+          <div class="total-line grand">
+            <span>Estimated Total</span>
+            <span id="grand-total-val">R400</span>
+          </div>
+        </div>
+
+        <a href="checkout.html" class="checkout-cta" id="proceed-btn">
+          <span>Proceed to Checkout • <span id="cta-total">R400</span></span>
+          <span>→</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="footer">
+      Handmade in 3–4 working days • Free delivery in 5–7 working days
+    </footer>
+
+  </div>
+
+  <script>
+    const cartStorageKey = 'camiyada_cart';
+
+    function loadCartItems() {
+      const savedCart = localStorage.getItem(cartStorageKey);
+      if (!savedCart) return [];
+
+      const cart = JSON.parse(savedCart);
+      if (!Array.isArray(cart)) {
+        throw new Error('Saved cart data is not valid.');
+      }
+
+      return cart.map((item, index) => {
+        const price = Number(item.price ?? item.unitPrice);
+        const qty = Number(item.qty);
+        if (
+          !item ||
+          typeof item.name !== 'string' ||
+          !Number.isFinite(price) ||
+          price < 0 ||
+          !Number.isInteger(qty) ||
+          qty < 1
+        ) {
+          throw new Error('One or more saved cart items are invalid.');
+        }
+
+        return {
+          ...item,
+          id: String(item.key || item.id || `saved-item-${index}`),
+          price,
+          qty,
+          spec: item.spec || item.color || '',
+          customTag: item.customTag || ''
+        };
+      });
+    }
+
+    let items = [];
+    try {
+      items = loadCartItems();
+    } catch (error) {
+      console.error('Unable to load saved cart items.', error);
+    }
+
+    let discountRate = 0;
+
+    const itemsSection = document.getElementById('items-section');
+    const badgeEl = document.getElementById('cart-count');
+    const subtitleEl = document.getElementById('cart-subtitle');
+    const subtotalVal = document.getElementById('subtotal-val');
+    const discountRow = document.getElementById('discount-row');
+    const discountVal = document.getElementById('discount-val');
+    const grandTotalVal = document.getElementById('grand-total-val');
+    const ctaTotal = document.getElementById('cta-total');
+    const promoInput = document.getElementById('promo-input');
+    const applyPromoBtn = document.getElementById('apply-promo-btn');
+    const promoMsg = document.getElementById('promo-msg');
+
+    function renderCart() {
+      const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+      const rawSubtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discountAmount = Math.round(rawSubtotal * discountRate);
+      const finalSubtotal = Math.max(0, rawSubtotal - discountAmount);
+
+      badgeEl.textContent = totalQty;
+      subtitleEl.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'} • Free delivery across South Africa`;
+
+      localStorage.setItem(cartStorageKey, JSON.stringify(items));
+      localStorage.setItem('camiyadaCartCount', String(totalQty));
+      localStorage.setItem('camiyadaCartSubtotal', String(finalSubtotal));
+
+      const checkoutUrl = new URL('checkout.html', window.location.href);
+      if (window.location.protocol === 'file:') {
+        checkoutUrl.searchParams.set('cart', JSON.stringify(items));
+        checkoutUrl.searchParams.set('total', String(finalSubtotal));
+        checkoutUrl.searchParams.set('notes', localStorage.getItem('camiyada_notes') || '');
+      }
+      document.getElementById('proceed-btn').href = checkoutUrl.href;
+
+      if (!items.length) {
+        itemsSection.innerHTML = `
+          <div class="empty-cart">
+            Your cart is currently empty.
+            <div style="margin-top:10px;">
+              <a href="shop.html" class="small-btn">Browse Headwear →</a>
+            </div>
+          </div>
+        `;
+      } else {
+        itemsSection.innerHTML =
+          items
+            .map(
+              (item) => {
+                const name = `${item.name} ${item.spec || ''}`.toLowerCase();
+                let image = 'images/image1.png';
+                if (name.includes('slouch') || name.includes('beanie')) image = 'images/spidey.png';
+                else if (name.includes('spider') || name.includes('spidey')) image = 'images/spidey.png';
+                else if (name.includes('ruffl') || name.includes('spido')) image = 'images/spido.png';
+                else if (name.includes('plain') || name.includes('shenai')) image = 'images/shenai.png';
+                else if (name.includes('multi') || name.includes('bundle')) image = 'images/image1.png';
+                return `
+              <article class="cart-item" data-id="${escapeHtml(item.id)}">
+                <div class="item-thumb"><img src="${image}" alt="${escapeHtml(item.name)}"${image === 'images/spidey.png' ? ' style="object-position:50% 8%;transform:scale(2.15);" ' : ''}></div>
+                <div class="item-body">
+                  <div class="item-top">
+                    <h2 class="item-name">${escapeHtml(item.name)}</h2>
+                    <button type="button" class="remove-btn" data-action="remove">Remove</button>
+                  </div>
+                  <p class="item-spec">${escapeHtml(item.spec)}</p>
+                  ${item.customTag ? `<span class="custom-chip">${escapeHtml(item.customTag)}</span>` : ''}
+                  <div class="item-bottom">
+                    <div class="qty-box">
+                      <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease quantity">−</button>
+                      <span class="qty-val">${item.qty}</span>
+                      <button type="button" class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
+                    </div>
+                    <span class="item-price">R${item.price * item.qty}</span>
+                  </div>
+                </div>
+              </article>
+            `;
+              }
+            )
+            .join('') +
+          `
+          <div class="add-custom-row">
+            <div>
+              <strong>Want another custom piece?</strong>
+              <span>Add custom colours, initials or charms</span>
+            </div>
+            <a href="product.html?mode=custom" class="small-btn">+ Custom Order</a>
+          </div>
+        `;
+      }
+
+      subtotalVal.textContent = `R${rawSubtotal}`;
+      if (discountAmount > 0) {
+        discountRow.style.display = 'flex';
+        discountVal.textContent = `-R${discountAmount}`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+      grandTotalVal.textContent = `R${finalSubtotal}`;
+      ctaTotal.textContent = `R${finalSubtotal}`;
+
+      document.querySelectorAll('.cart-item').forEach((card) => {
+        const id = card.dataset.id;
+        card.querySelector('[data-action="inc"]').addEventListener('click', () => {
+          const target = items.find((i) => i.id === id);
+          if (target) target.qty += 1;
+          renderCart();
+        });
+        card.querySelector('[data-action="dec"]').addEventListener('click', () => {
+          const target = items.find((i) => i.id === id);
+          if (target) {
+            if (target.qty > 1) target.qty -= 1;
+            else items = items.filter((i) => i.id !== id);
+          }
+          renderCart();
+        });
+        card.querySelector('[data-action="remove"]').addEventListener('click', () => {
+          items = items.filter((i) => i.id !== id);
+          renderCart();
+        });
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    applyPromoBtn.addEventListener('click', () => {
+      const code = promoInput.value.trim().toUpperCase();
+      promoMsg.style.display = 'block';
+      if (code === 'CAMI10') {
+        discountRate = 0.1;
+        promoMsg.textContent = '✓ Promo CAMI10 applied (10% off).';
+      } else if (!code) {
+        discountRate = 0;
+        promoMsg.textContent = 'Enter a promo code to apply a discount.';
+      } else {
+        discountRate = 0;
+        promoMsg.textContent = `Code "${code}" isn't active—try CAMI10 for 10% off.`;
+      }
+      renderCart();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

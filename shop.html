@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Camiyada Crochets</title>
+
+  <!-- Boutique Display Serif + Clean Mobile UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       1. CSS VARIABLES & RESET
+    ================================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #e2e8f0;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    select,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .page-shell {
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================================
+       2. STICKY NAVBAR
+    ================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-logo-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .nav-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================================
+       3. SHOP HEADER & CONTROLS
+    ================================= */
+    .shop-header {
+      padding: 18px 16px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shop-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .shop-subtitle {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .sort-select {
+      min-height: 42px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filter-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    /* ================================
+       4. CUSTOM ORDER BANNER CARD
+    ================================= */
+    .custom-banner {
+      margin: 14px 16px 0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .custom-banner strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .custom-banner span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .banner-cta {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    /* ================================
+       5. PRODUCT CATALOG GRID
+    ================================= */
+    .catalog-section {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-thumb {
+      aspect-ratio: 1 / 1;
+      background: var(--surface-alt);
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      position: relative;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .product-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .product-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .product-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-view {
+      width: 100%;
+      min-height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .btn-quick-add {
+      width: 100%;
+      min-height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 28px 16px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ================================
+       6. FOOTER
+    ================================= */
+    .footer {
+      padding: 20px 16px 28px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="navbar">
+      <a href="index.html" class="nav-btn" aria-label="Back to Home">←</a>
+
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo-slot"><img src="images/logo.png" alt="Camiyada Crochets logo"></div>
+        <span class="nav-wordmark">Camiyada Crochets</span>
+      </a>
+
+      <a href="cart.html" class="nav-btn" aria-label="Shopping Cart">
+        🛒
+        <span class="cart-badge" id="cart-count">2</span>
+      </a>
+    </header>
+
+    <main>
+      <!-- 2. SHOP HEADER + SEARCH + SORT + CATEGORY FILTER PILLS -->
+      <section class="shop-header">
+        <h1 class="shop-title">Shop Headwear</h1>
+        <p class="shop-subtitle">Handmade to order • Free delivery across South Africa</p>
+
+        <div class="controls-row">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search hats, beanies, custom..."
+            aria-label="Search headwear"
+          />
+          <select id="sort-select" class="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+
+        <div class="filter-pills" id="filter-pills">
+          <button class="pill active" data-cat="all">All (6)</button>
+          <button class="pill" data-cat="bucket">Bucket Hats</button>
+          <button class="pill" data-cat="ruffled">Ruffled Hats</button>
+          <button class="pill" data-cat="beanies">Slouchy Beanies</button>
+          <button class="pill" data-cat="custom">Custom</button>
+        </div>
+      </section>
+
+      <!-- 3. CUSTOM ORDER BANNER -->
+      <div class="custom-banner">
+        <div>
+          <strong>✦ Want Custom Colours, Initials or Charms?</strong>
+          <span>Made in 3–4 working days • Free SA delivery</span>
+        </div>
+        <a href="product.html?mode=custom" class="banner-cta">Customize →</a>
+      </div>
+
+      <!-- 4. PRODUCT CATALOG -->
+      <section class="catalog-section">
+        <div class="results-bar">
+          <span id="results-label">Showing 6 pieces</span>
+          <a href="cart.html" style="font-weight:700; text-decoration:underline; color:var(--ink);">Go to Cart</a>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">Camiyada Crochets</div>
+      <nav class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="product.html?mode=custom">Custom Orders</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </footer>
+
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'plain-bucket',
+        name: 'Plain Crochet Bucket Hat',
+        category: 'bucket',
+        tag: 'Classic',
+        meta: 'Solid yarn • Adult / Teen',
+        price: 150,
+        url: 'product.html?id=plain-bucket',
+        image: 'images/spidey.png'
+      },
+      {
+        id: 'multi-bucket',
+        name: 'Multi-Colour Bucket Hat',
+        category: 'bucket',
+        tag: 'Bestseller',
+        meta: '2–3 yarn tones • Handmade',
+        price: 180,
+        url: 'product.html?id=multi-bucket',
+        image: 'images/image1.png'
+      },
+      {
+        id: 'ruffled-hat',
+        name: 'Ruffled Brim Bucket Hat',
+        category: 'ruffled',
+        tag: 'Signature',
+        meta: 'Flared wavy edge • Soft yarn',
+        price: 180,
+        url: 'product.html?id=ruffled-hat',
+        image: 'images/spido.png'
+      },
+      {
+        id: 'slouchy-beanie',
+        name: '"Fyn Shyt" Slouchy Beanie',
+        category: 'beanies',
+        tag: 'Trending',
+        meta: 'Relaxed fit • All-season knit',
+        price: 180,
+        url: 'product.html?id=slouchy-beanie',
+        image: 'images/shenai.png'
+      },
+      {
+        id: 'custom-headwear',
+        name: 'Custom Made-to-Order Hat',
+        category: 'custom',
+        tag: 'Custom',
+        meta: 'Pick colours + initials/charms',
+        price: 200,
+        url: 'product.html?mode=custom',
+        image: 'images/shenai.png'
+      },
+      {
+        id: 'bundle-set',
+        name: 'Hat + Matching Beanie Duo',
+        category: 'custom',
+        tag: 'Bundle',
+        meta: 'Custom colour pairing',
+        price: 320,
+        url: 'product.html?id=bundle-set',
+        image: 'images/image1.png'
+      }
+    ];
+
+    let activeCategory = 'all';
+    let cartCount = Number(localStorage.getItem('camiyadaCartCount') || 0);
+
+    const gridEl = document.getElementById('product-grid');
+    const resultsLabel = document.getElementById('results-label');
+    const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
+    const pills = document.querySelectorAll('.pill');
+    const badgeEl = document.getElementById('cart-count');
+
+    function updateBadge() {
+      badgeEl.textContent = cartCount;
+      localStorage.setItem('camiyadaCartCount', String(cartCount));
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.trim().toLowerCase();
+      const sortBy = sortSelect.value;
+
+      let list = PRODUCTS.filter((item) => {
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchesSearch =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.meta.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (sortBy === 'price-asc') {
+        list = [...list].sort((a, b) => a.price - b.price);
+      } else if (sortBy === 'price-desc') {
+        list = [...list].sort((a, b) => b.price - a.price);
+      }
+
+      resultsLabel.textContent = `Showing ${list.length} ${list.length === 1 ? 'piece' : 'pieces'}`;
+
+      if (!list.length) {
+        gridEl.innerHTML = `<div class="empty-state">No pieces match that filter. Try another category or <a href="product.html?mode=custom" style="font-weight:700; text-decoration:underline; color:var(--ink);">build a custom order</a>.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = list
+        .map(
+          (item) => `
+          <article class="product-card">
+            <div class="product-thumb">
+              <span class="product-tag">${item.tag}</span>
+              <img src="${item.image}" alt="${item.name}"${item.id === 'slouchy-beanie' ? ' style="object-position:50% 8%;transform:scale(2.15);" ' : ''}>
+            </div>
+            <div class="product-body">
+              <h2 class="product-name">${item.name}</h2>
+              <span class="product-meta">${item.meta}</span>
+              <span class="product-price">R${item.price}${item.category === 'custom' && item.id === 'custom-headwear' ? '+' : ''}</span>
+              <div class="card-actions">
+                <a href="${item.url}" class="btn-view">${item.category === 'custom' ? 'Customize' : 'View / Options'}</a>
+                <button type="button" class="btn-quick-add" data-add="${item.name}">+ Quick Add</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.btn-quick-add').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          cartCount += 1;
+          updateBadge();
+          const original = btn.textContent;
+          btn.textContent = 'Added ✓';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 900);
+        });
+      });
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        activeCategory = pill.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', renderProducts);
+    sortSelect.addEventListener('change', renderProducts);
+
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat) {
+      const targetPill = document.querySelector(`.pill[data-cat="${urlCat}"]`);
+      if (targetPill) {
+        pills.forEach((p) => p.classList.remove('active'));
+        targetPill.classList.add('active');
+        activeCategory = urlCat;
+      }
+    }
+
+    updateBadge();
+    renderProducts();
+  </script>
+</body>
+</html>

@@ -1,160 +1,811 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Checkout - Camiyada Crochets</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Camiyada Crochets</title>
+
+  <!-- Boutique Display Serif + Clean Mobile UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       1. CSS VARIABLES & RESET
+    ================================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-strong: #64748b;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #e2e8f0;
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .page-shell {
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================================
+       2. STICKY NAVBAR
+    ================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 60px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .nav-logo-slot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .nav-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-wordmark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================================
+       3. CART HEADER
+    ================================= */
+    .cart-header {
+      padding: 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 25px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .cart-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .continue-link {
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* ================================
+       4. CART ITEMS LIST
+    ================================= */
+    .items-section {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .item-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      font-size: 10px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .remove-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 2px 4px;
+    }
+
+    .item-spec {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .custom-chip {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-bottom {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .add-custom-row {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .add-custom-row strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .add-custom-row span {
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .small-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .empty-cart {
+      padding: 32px 16px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ================================
+       5. PROMO & SUMMARY FOOTER
+    ================================= */
+    .summary-section {
+      padding: 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .checkout-main {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checkout-form[hidden] {
+      display: none;
+    }
+
+    .form-field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .form-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .payment-options {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .payment-options legend {
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .payment-option input {
+      accent-color: var(--ink);
+    }
+
+    .order-summary {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    .order-summary h2 {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .order-line,
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+
+    .summary-line.total {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .checkout-note {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .checkout-submit {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--ink);
+      color: #ffffff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .checkout-error {
+      padding: 12px;
+      border: 1px solid #b91c1c;
+      border-radius: var(--radius-md);
+      color: #991b1b;
+      background: #fef2f2;
+      font-size: 13px;
+    }
+
+    .checkout-success {
+      padding: 14px;
+      border: 1px solid #15803d;
+      border-radius: var(--radius-md);
+      color: #166534;
+      background: #f0fdf4;
+      font-size: 13px;
+    }
+
+    .whatsapp-confirmation {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #15803d;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .empty-cart a {
+      display: inline-block;
+      margin-top: 12px;
+      text-decoration: underline;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer {
+      padding: 18px 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+  </style>
 </head>
 <body>
+  <div class="page-shell">
+    <header class="navbar">
+      <a class="nav-btn" href="cart.html" aria-label="Back to cart">←</a>
+      <a class="nav-brand" href="index.html">
+        <span class="nav-logo-slot" aria-hidden="true"><img src="images/logo.png" alt="Camiyada Crochets logo"></span>
+        <span class="nav-wordmark">Camiyada Crochets</span>
+      </a>
+      <a class="nav-btn" href="cart.html" aria-label="Cart">
+        🛒<span class="cart-badge" id="cartCount">0</span>
+      </a>
+    </header>
 
-<header>
-  <a href="index.html"><img src="images/logo.png" alt="Camiyada Crochets" style="height:48px; width:auto;"></a>
-  <a class="cart-link" href="cart.html">🛒 Cart (<span id="cartCount">0</span>)</a>
-</header>
+    <section class="cart-header">
+      <div>
+        <h1 class="cart-title">Checkout</h1>
+        <p class="cart-sub">Delivery is free nationwide.</p>
+      </div>
+      <a class="continue-link" href="cart.html">Back to cart</a>
+    </section>
 
-<div class="checker"></div>
+    <main class="checkout-main">
+      <p class="checkout-error" id="checkoutError" role="alert" hidden></p>
+      <div class="checkout-success" id="orderSuccess" role="status" hidden>
+        Thank you for your order! Your order details have been sent to Camiyada Crochets, and a confirmation has been emailed to you. Please check your spam folder if you don't see it in your inbox. Continue on WhatsApp to confirm your order and payment.
+        <a class="whatsapp-confirmation" id="whatsappConfirmation" target="_blank" rel="noopener noreferrer" hidden>Confirm order and payment on WhatsApp</a>
+      </div>
 
-<h1 style="font-size:28px; font-weight:900; margin:18px 0 4px;">CHECKOUT</h1>
-<p style="color:#555; font-size:14px; margin-bottom:14px;">Fill in your details. You + Camiyada both get notified.</p>
+      <div class="empty-cart" id="emptyCart" hidden>
+        Your cart is empty.
+        <a href="shop.html">Shop beanies</a>
+      </div>
 
-<div id="summary" style="border:2px solid #000; border-radius:16px; padding:14px; margin-bottom:16px;"></div>
+      <form class="checkout-form" id="checkoutForm" action="https://formsubmit.co/egbescarlett66@gmail.com" method="POST" hidden>
+        <input type="hidden" name="_subject" value="New Camiya's Crochets Order!">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_autoresponse" value="Thank you for shopping with Camiya's Crochets! We have received your order. We will contact you to confirm your payment and delivery arrangements. If you don't see this email in your inbox, please check your spam folder. - Camiya's Crochets">
+        <input type="hidden" name="_next" id="orderSuccessUrl">
+        <input type="hidden" name="order_total" id="orderTotalField">
+        <input type="hidden" name="order_details" id="orderDetailsField">
+        <input type="hidden" name="order_product" id="orderProductField">
+        <input type="hidden" name="order_quantity" id="orderQuantityField">
+        <input type="hidden" name="order_size" id="orderSizeField">
+        <input type="hidden" name="order_colour" id="orderColourField">
+        <input type="hidden" name="order_date_time" id="orderDateTimeField">
+        <section class="order-summary" aria-labelledby="orderSummaryTitle">
+          <h2 id="orderSummaryTitle">Your order</h2>
+          <div id="orderItems"></div>
+          <div class="summary-line">
+            <span>Delivery</span>
+            <strong>FREE</strong>
+          </div>
+          <div class="summary-line total">
+            <span>Total</span>
+            <span id="orderTotal">R0</span>
+          </div>
+        </section>
 
-<form id="checkoutForm" action="https://formsubmit.co/ajax/Egbescarlettsch@gmail.com" method="POST">
-  <label>Full Name *</label>
-  <input id="name" name="name" required placeholder="e.g. Naledi M">
+        <div class="form-field">
+          <label for="customerName">Your name</label>
+          <input id="customerName" name="name" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="customerEmail">Email address</label>
+          <input id="customerEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="customerPhone">Phone number</label>
+          <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div class="form-field">
+          <label for="deliveryAddress">Delivery address</label>
+          <textarea id="deliveryAddress" name="address" autocomplete="street-address" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="orderNotes">Order notes (optional)</label>
+          <textarea id="orderNotes" name="notes" placeholder="Colours, charm add-on, or other requests"></textarea>
+        </div>
 
-  <label>Your Email *</label>
-  <input id="email" name="email" required type="email" placeholder="e.g. you@gmail.com">
-  <p style="font-size:12px; color:#777; margin:-4px 0 8px;">We send your order confirmation here.</p>
+        <fieldset class="payment-options">
+          <legend>Choose a payment method</legend>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="EFT / bank transfer" required>
+            EFT / bank transfer
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="Cash on delivery">
+            Cash on delivery
+          </label>
+        </fieldset>
 
-  <label>WhatsApp Number *</label>
-  <input id="phone" name="phone" required placeholder="e.g. 082 123 4567" type="tel">
+        <p class="checkout-note">Your order and payment preference will be emailed to the business. Payment and delivery arrangements will be confirmed with you.</p>
+        <button class="checkout-submit" type="submit">Place Order &amp; Email Confirmation</button>
+      </form>
+    </main>
 
-  <label>Delivery Address *</label>
-  <textarea id="address" name="address" required rows="3" placeholder="Street, suburb, city, postal code"></textarea>
+    <footer class="footer">CAMIYADA CROCHETS · Streetwear. Y2K. No basics.</footer>
+  </div>
 
-  <label>Province *</label>
-  <select id="province" name="province" required>
-    <option value="">Select province...</option>
-    <option>Gauteng</option>
-    <option>Western Cape</option>
-    <option>KwaZulu-Natal</option>
-    <option>Eastern Cape</option>
-    <option>Free State</option>
-    <option>Limpopo</option>
-    <option>Mpumalanga</option>
-    <option>North West</option>
-    <option>Northern Cape</option>
-  </select>
+  <script>
+    const cartStorageKey = 'camiyada_cart';
+    const notesStorageKey = 'camiyada_notes';
+    const errorElement = document.getElementById('checkoutError');
+    const emptyCartElement = document.getElementById('emptyCart');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const orderSuccessElement = document.getElementById('orderSuccess');
+    let orderCart = [];
+    let orderTotal = 0;
 
-  <label>Payment Method *</label>
-  <select id="payment" name="payment" required>
-    <option value="">Select...</option>
-    <option>Bank Transfer / EFT</option>
-    <option>Cash Send / eWallet</option>
-    <option>Cash on Collection (if nearby)</option>
-  </select>
+    function showCheckoutError(message) {
+      errorElement.textContent = message;
+      errorElement.hidden = false;
+      checkoutForm.hidden = true;
+      emptyCartElement.hidden = true;
+    }
 
-  <label>Order Notes (colours, charm, etc.)</label>
-  <textarea id="notes" name="notes" rows="3" placeholder="e.g. Custom Slouchy - Pink + White, add charm"></textarea>
+    function getValidCart() {
+      const checkoutParams = new URLSearchParams(window.location.search);
+      const cartFromUrl = checkoutParams.get('cart');
+      const savedCart = cartFromUrl !== null ? cartFromUrl : localStorage.getItem(cartStorageKey);
+      if (!savedCart) return [];
 
-  <!-- FormSubmit settings -->
-  <input type="hidden" name="_subject" value="🧶 NEW ORDER - Camiyada Crochets">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_cc" value="shiniederw@gmail.com">
-  <input type="hidden" name="_autoresponse" value="Hi! Thank you for ordering from Camiyada Crochets 🧶 We got your order and will confirm on WhatsApp shortly. Labour: 3-4 days, Delivery: 5-7 days, Free delivery nationwide.">
-  <input type="hidden" name="order_details" id="orderDetails">
-  <input type="hidden" name="total" id="orderTotal">
+      const cart = JSON.parse(savedCart);
+      if (!Array.isArray(cart)) {
+        throw new Error('Saved cart data is not valid.');
+      }
 
-  <div class="total-box" id="totalBox"></div>
+      for (const item of cart) {
+        if (
+          !item ||
+          typeof item.name !== 'string' ||
+          !Number.isFinite(Number(item.price ?? item.unitPrice)) ||
+          Number(item.price ?? item.unitPrice) < 0 ||
+          !Number.isInteger(Number(item.qty)) ||
+          Number(item.qty) < 1
+        ) {
+          throw new Error('One or more cart items are invalid. Please return to your cart and try again.');
+        }
+      }
 
-  <button class="btn btn-black" type="submit" id="submitBtn" style="margin-top:16px;">PLACE ORDER →</button>
-  <a class="btn btn-outline" href="cart.html">← Back to Cart</a>
-  <p id="formMsg" style="text-align:center; font-size:13px; color:#16A34A; font-weight:700; display:none; margin-top:10px;">✅ Order sent! Check your email + WhatsApp.</p>
-</form>
+      return cart.map(item => ({
+        ...item,
+        price: Number(item.price ?? item.unitPrice),
+        qty: Number(item.qty)
+      }));
+    }
 
-<div class="info-box">
-  <h3>What happens next?</h3>
-  <p>1. Scarlett gets an email with the full order<br>
-    2. Camiyada gets a copy at shiniederw@gmail.com<br>
-    3. You get a confirmation email<br>
-    4. WhatsApp opens so you can confirm instantly<br>
-  <b>Labour: 3-4 days • Delivery: 5-7 days • Free delivery</b></p>
-</div>
+    function renderOrder(cart) {
+      const orderItems = document.getElementById('orderItems');
+      const itemCount = cart.reduce((total, item) => total + Number(item.qty), 0);
+      const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+      const checkoutParams = new URLSearchParams(window.location.search);
+      const totalFromUrl = checkoutParams.get('total');
+      const savedTotal = totalFromUrl !== null ? totalFromUrl : localStorage.getItem('camiyadaCartSubtotal');
+      const parsedTotal = Number(savedTotal);
+      orderTotal = savedTotal !== null && Number.isFinite(parsedTotal) && parsedTotal >= 0
+        ? parsedTotal
+        : subtotal;
 
-<footer>
-  <b>CAMIYADA CROCHETS</b><br>
-  <a href="index.html">Home</a> • <a href="shop.html">Shop</a>
-</footer>
+      document.getElementById('cartCount').textContent = String(itemCount);
+      orderItems.replaceChildren();
 
-<script>
-function getCart(){ try{ return JSON.parse(localStorage.getItem('camiyada_cart')) || [] }catch(e){ return [] } }
-function updateCount(){ document.getElementById('cartCount').textContent = getCart().reduce((s,i)=>s+i.qty,0) }
+      for (const item of cart) {
+        const row = document.createElement('div');
+        row.className = 'order-line';
 
-const cart = getCart();
+        const details = document.createElement('span');
+        const itemSpec = item.spec || item.color;
+        details.textContent = `${item.name}${itemSpec ? ` · ${itemSpec}` : ''} × ${item.qty}`;
+        if (item.customTag) details.textContent += ` — ${item.customTag}`;
 
-if(cart.length === 0){
-  document.getElementById('summary').innerHTML = '<p>Your cart is empty. <a href="shop.html">Go shopping →</a></p>';
-  document.getElementById('checkoutForm').style.display = 'none';
-} else {
-  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
-  document.getElementById('summary').innerHTML = cart.map(i => `
-    <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
-      <img src="${i.img}" style="width:56px; height:56px; object-fit:cover; border-radius:10px;">
-      <div style="flex:1;"><b style="font-size:14px;">${i.name}</b><br><span style="font-size:12px; color:#555;">${i.color} • Qty: ${i.qty}</span></div>
-      <b>R${i.price * i.qty}</b>
-    </div>
-  `).join('') + `<div style="border-top:2px dashed #000; padding-top:10px; font-size:14px;">Delivery: <b style="float:right;">FREE</b></div>`;
+        const price = document.createElement('strong');
+        price.textContent = `R${Number(item.price) * Number(item.qty)}`;
 
-  document.getElementById('totalBox').innerHTML = `Subtotal: <b>R${subtotal}</b><br>Delivery: <b>FREE</b><br><br><span style="font-size:20px;">Total: <b>R${subtotal}</b></span>`;
+        row.append(details, price);
+        orderItems.append(row);
+      }
 
-  const orderText = cart.map(i => `${i.name} (${i.color}) x${i.qty} - R${i.price*i.qty}`).join(', ');
-  document.getElementById('orderDetails').value = orderText;
-  document.getElementById('orderTotal').value = 'R' + subtotal + ' - Delivery FREE';
-}
+      document.getElementById('orderTotal').textContent = `R${orderTotal}`;
+      checkoutForm.hidden = false;
+    }
 
-document.getElementById('checkoutForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  btn.textContent = 'SENDING...';
-  btn.disabled = true;
+    checkoutForm.addEventListener('submit', function (event) {
+      if (!checkoutForm.reportValidity()) {
+        event.preventDefault();
+        return;
+      }
 
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const address = document.getElementById('address').value.trim();
-  const province = document.getElementById('province').value;
-  const payment = document.getElementById('payment').value;
-  const notes = document.getElementById('notes').value.trim();
-  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+      const itemLines = orderCart.map(item => {
+        const specs = [item.spec || item.color, item.customTag].filter(Boolean).join(' · ');
+        return `- ${item.name}${specs ? ` (${specs})` : ''} × ${item.qty}: R${Number(item.price) * Number(item.qty)}`;
+      });
+      document.getElementById('orderDetailsField').value = itemLines.join('\n');
+      document.getElementById('orderTotalField').value = `R${orderTotal}`;
+      const itemSpecParts = orderCart.map(item =>
+        String(item.spec || '').split(' • ').map(part => part.trim()).filter(Boolean)
+      );
+      document.getElementById('orderProductField').value = orderCart.map(item => item.name).join('\n');
+      document.getElementById('orderQuantityField').value = orderCart.map(item => String(item.qty)).join('\n');
+      document.getElementById('orderSizeField').value = orderCart.map((item, index) => {
+        const parts = itemSpecParts[index];
+        return item.size || (parts.length > 2 ? parts[1] : parts.length > 1 ? parts[0] : '');
+      }).join('\n');
+      document.getElementById('orderColourField').value = orderCart.map((item, index) => {
+        const parts = itemSpecParts[index];
+        return item.color || (parts.length > 1 ? parts[parts.length - 1] : '');
+      }).join('\n');
+      const dateParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Johannesburg',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
+      document.getElementById('orderDateTimeField').value =
+        `${dateParts.day} ${dateParts.month} ${dateParts.year}, ${dateParts.hour}:${dateParts.minute} ${dateParts.dayPeriod.toUpperCase()}`;
 
-  // 1. Send email
-  try {
-    const formData = new FormData(this);
-    await fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
-  } catch(err){ console.log('Email failed, still doing WhatsApp'); }
+      const successUrl = new URL(window.location.href);
+      successUrl.search = '';
+      successUrl.hash = '';
+      successUrl.searchParams.set('order', 'submitted');
+      const selectedPayment = checkoutForm.querySelector('input[name="payment_method"]:checked').value;
+      successUrl.searchParams.set('payment', selectedPayment);
+      successUrl.searchParams.set('total', String(orderTotal));
+      document.getElementById('orderSuccessUrl').value = successUrl.href;
 
-  // 2. WhatsApp backup to Camiyada
-  let msg = `Hi Camiyada! 🧶 New Order from website%0A%0A`;
-  msg += `*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Province:* ${encodeURIComponent(province)}%0A*Address:* ${encodeURIComponent(address)}%0A*Payment:* ${encodeURIComponent(payment)}%0A%0A*ORDER:*%0A`;
-  cart.forEach(i => { msg += `- ${encodeURIComponent(i.name)} (${encodeURIComponent(i.color)}) x${i.qty} - R${i.price*i.qty}%0A`; });
-  msg += `%0A*Delivery:* FREE%0A*Total:* R${subtotal}%0A`;
-  if(notes) msg += `%0A*Notes:* ${encodeURIComponent(notes)}%0A`;
-  msg += `%0AEmail also sent - please confirm.`;
+      checkoutForm.querySelector('.checkout-submit').disabled = true;
+    });
 
-  const camiyadaNumber = "27821234567"; // CHANGE to her real WhatsApp number
-  window.open(`https://wa.me/${camiyadaNumber}?text=${msg}`, '_blank');
-
-  document.getElementById('formMsg').style.display = 'block';
-  localStorage.removeItem('camiyada_cart');
-  updateCount();
-  btn.textContent = 'ORDER SENT ✅';
-});
-
-updateCount();
-</script>
-
+    if (new URLSearchParams(window.location.search).get('order') === 'submitted') {
+      orderSuccessElement.hidden = false;
+      const successParams = new URLSearchParams(window.location.search);
+      const paymentMethod = successParams.get('payment');
+      if (paymentMethod) {
+        const total = successParams.get('total');
+        const paymentMessage = `Hi! I placed an order with Camiyada Crochets${total ? ` for R${total}` : ''}. My selected payment method is ${paymentMethod}. Please confirm my order and let me know how to proceed with payment.`;
+        const whatsappLink = document.getElementById('whatsappConfirmation');
+        whatsappLink.href = `https://wa.me/27672140968?text=${encodeURIComponent(paymentMessage)}`;
+        whatsappLink.hidden = false;
+      }
+      localStorage.removeItem(cartStorageKey);
+      localStorage.removeItem('camiyadaCartSubtotal');
+      localStorage.setItem('camiyadaCartCount', '0');
+      document.getElementById('cartCount').textContent = '0';
+    } else {
+      try {
+        orderCart = getValidCart();
+        if (orderCart.length === 0) {
+          emptyCartElement.hidden = false;
+        } else {
+          renderOrder(orderCart);
+        }
+        const checkoutParams = new URLSearchParams(window.location.search);
+        const notesFromUrl = checkoutParams.get('notes');
+        document.getElementById('orderNotes').value = notesFromUrl !== null
+          ? notesFromUrl
+          : localStorage.getItem(notesStorageKey) || '';
+      } catch (error) {
+        showCheckoutError(error instanceof Error ? error.message : 'Unable to load your cart. Please return to your cart and try again.');
+      }
+    }
+  </script>
 </body>
 </html>
