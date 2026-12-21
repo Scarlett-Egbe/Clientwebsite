@@ -47,6 +47,5 @@ Camiyadacrochets
 
 I learned how to build for a real person with real customers, not just for myself. I had to think about how the client tracks orders, how customers pick colours and sizes, and how to make checkout simple on a phone. That is very different from a school project.
 
-Built by Scarlett Egbe
 ### Built By
 Scarlett Egbe - Freelance Web Developer
