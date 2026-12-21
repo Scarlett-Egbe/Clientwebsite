@@ -1,8 +1,6 @@
-# Camiyadacrochets
+# Camiyada Crochets
 
-E-commerce website built for a crochet business client.
-
-I built this full online shop for Camiyadacrochets, a small business that sells handmade crocheted headwear. Customers can shop ready made pieces or build their own custom order.
+I built this online shop for a real client, Camiyada Crochets. She runs a small business that sells handmade crocheted headwear, and she wanted a place where people could shop ready made pieces or build their own custom order.
 
 ### Live Website
 https://camiyadacrochets-kappa.vercel.app/
@@ -17,17 +15,17 @@ https://camiyadacrochets-kappa.vercel.app/
 <img width="518" height="1120" alt="WhatsApp Image 2026-12-16 at 19 50 33" src="https://github.com/user-attachments/assets/8a94100d-90a0-46f0-b675-6fedee024744" />
 
 
-### What the Website Does
-- Shop by Style: Bucket Hats, Ruffled Hats, Slouchy Beanies and Custom Orders
-- Product catalog with prices from R150 to R180
-- Custom Order Builder: Base R200, choose fit and size, primary yarn colour, second yarn, initials for plus R20, charm or flower accent for plus R20
-- Shopping cart with quantity controls
-- Promo code support, example CAMI10
-- Checkout form with name, email, phone, delivery address and order notes
-- Order confirmation with a unique order identifier number for each customer, so the client can track and manage orders easily
-- Free delivery across South Africa, 5 to 7 working days
-- Handmade turnaround: 3 to 4 working days
-- Mobile friendly, built to work well on phones
+## What the Website Does
+
+Shop by style, like bucket hats, ruffled hats, slouchy beanies and custom orders
+Product catalog with prices from R100 to R110
+Custom order builder where you choose fit and size, primary yarn colour, second yarn, initials for plus R20
+Checkout form with name, email, phone, delivery address and order notes
+Order confirmation with a unique order number for each customer, so the client can track orders easily
+Free delivery across South Africa, 3 to 7 working days
+Handmade turnaround 3 to 4 working days
+Mobile friendly, built to work well on phones
+
 
 ### Built With
 - HTML
@@ -45,5 +43,10 @@ Just click the live website link above, no install needed.
 ### Client
 Camiyadacrochets
 
+## What I Learned
+
+I learned how to build for a real person with real customers, not just for myself. I had to think about how the client tracks orders, how customers pick colours and sizes, and how to make checkout simple on a phone. That is very different from a school project.
+
+Built by Scarlett Egbe
 ### Built By
 Scarlett Egbe - Freelance Web Developer
